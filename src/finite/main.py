@@ -1,6 +1,7 @@
 from typing import Annotated
 import typer
 from rich.console import Console
+from finite.commands import init
 
 app = typer.Typer()
 
@@ -21,8 +22,16 @@ def main(
             f"[bold green]finite-cli[/bold green] version: [bold yellow]{get_version('finite-cli')}[/bold yellow]"
         )
         raise typer.Exit()
-    else:
+    if ctx.invoked_subcommand is None:
         console.print(
             "[bold red]Error:[/bold red] No command provided. Use [bold yellow]--help[/bold yellow] to see available commands."
         )
         raise typer.Exit(code=1)
+
+
+
+commands = [init]
+
+
+for command in commands:
+    app.add_typer(command.app)
