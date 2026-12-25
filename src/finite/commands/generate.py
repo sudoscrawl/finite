@@ -1,6 +1,7 @@
 import typer
 from finite.helpers.json import json_config
 from finite.helpers.calculator import Calculator
+from finite.helpers.generator import Generator
 
 app = typer.Typer()
 
@@ -20,4 +21,5 @@ def generate():
 
     total_days = calculator.total_days
     days_lived = calculator.calculate_days_lived()
-    days_remaining = total_days - days_lived
+
+    generator = Generator(total_days, days_lived)

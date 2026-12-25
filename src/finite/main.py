@@ -29,7 +29,6 @@ def main(
         raise typer.Exit(code=1)
 
 
-
 commands = [init, generate]
 
 
