@@ -1,7 +1,7 @@
 from typing import Annotated
 import typer
 from rich.console import Console
-from finite.commands import init
+from finite.commands import init, generate
 
 app = typer.Typer()
 
@@ -30,7 +30,7 @@ def main(
 
 
 
-commands = [init]
+commands = [init, generate]
 
 
 for command in commands:
