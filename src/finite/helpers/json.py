@@ -1,3 +1,4 @@
+import platformdirs
 import json
 from pathlib import Path
 
@@ -24,3 +25,6 @@ class JSONConfig:
 
     def get(self, key: str):
         return self.config_data.get(key)
+
+config_dir = Path(platformdirs.user_config_dir("finite"))
+json_config = JSONConfig(config_dir / "config.json")

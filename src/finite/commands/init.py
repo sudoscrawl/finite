@@ -1,6 +1,6 @@
 import typer
 from platformdirs import user_config_path
-from finite.helpers.json import JSONConfig
+from finite.helpers.json import json_config
 import pendulum
 
 
@@ -19,9 +19,6 @@ def init() -> None:
     dob = pendulum.from_format(dob, "YYYY-MM-DD")
     life_expectancy = typer.prompt("Enter your life expectancy in years")
 
-    config_dir = user_config_path("finite")
-
-    json_config = JSONConfig(config_dir / "config.json")
     json_config.set("dob", dob.to_date_string())
     json_config.set("life_expectancy", life_expectancy)
 
