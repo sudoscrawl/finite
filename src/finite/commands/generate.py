@@ -1,3 +1,5 @@
+import pendulum
+import rich
 import typer
 
 from finite.helpers.calculator import Calculator
@@ -5,15 +7,16 @@ from finite.helpers.generator import Generator
 from finite.helpers.json import json_config
 
 app = typer.Typer()
-
+console = rich.console.Console()
 
 @app.command(name="generate", help="Generate the wallpaper.")
 def generate():
     dob = json_config.get("dob")
-    life_expectancy = json_config.get("life_expectancy")
+    dob = pendulum.from_format(dob, "YYYY-MM-DD") if dob else None
+    life_expectancy = int(json_config.get("life_expectancy"))
 
     if not dob or not life_expectancy:
-        typer.echo(
+        console.print(
             "[bold red]Error:[/bold red] finite has not been initialized. Please run [bold yellow]finite init[/bold yellow] first."
         )
         raise typer.Exit(code=1)
@@ -23,4 +26,11 @@ def generate():
     total_days = calculator.total_days
     days_lived = calculator.calculate_days_lived()
 
-    Generator(total_days, days_lived)
+    generator = Generator(total_days, days_lived)
+
+    try:
+        generator.create_image()
+        console.print("[bold green]Success:[/bold green] Wallpaper generated successfully.")
+    except Exception as e:
+        console.print(f"[bold red]Error:[/bold red] Failed to generate wallpaper. {str(e)}")
+        raise typer.Exit(code=1)

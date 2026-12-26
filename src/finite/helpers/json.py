@@ -8,6 +8,7 @@ class JSONConfig:
     def __init__(self, config_file: Path):
         self.config_file = config_file
         self.config_data = {}
+        self.load()
 
     def load(self):
         if self.config_file.exists():
@@ -17,6 +18,8 @@ class JSONConfig:
             self.config_data = {}
 
     def save(self):
+        self.config_file.parent.mkdir(parents=True, exist_ok=True)
+
         with open(self.config_file, "w") as f:
             json.dump(self.config_data, f, indent=4)
 

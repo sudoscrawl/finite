@@ -2,7 +2,7 @@ import math
 
 import platformdirs
 from PIL import Image, ImageDraw
-
+from pathlib import Path
 
 class Generator:
     def __init__(self, total_days: int, days_lived: int):
@@ -68,5 +68,7 @@ class Generator:
                 draw.rounded_rectangle([x0, y0, x1, y1], radius=self.radius, fill=color)
 
                 idx += 1
-
+        
+        output_path = Path(output_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
         img.save(output_path, "PNG")

@@ -26,7 +26,7 @@ def main(
         raise typer.Exit()
     if ctx.invoked_subcommand is None:
         console.print(
-            "[bold red]Error:[/bold red] No command provided. Use [bold yellow]--help[/bold yellow] to see available commands."
+            f"[bold red]Error:[/bold red] No command provided. Use [bold yellow]--help[/bold yellow] to see available commands."
         )
         raise typer.Exit(code=1)
 
