@@ -54,9 +54,6 @@ class Generator:
 
         for col in range(self.cols):
             for row in range(self.rows):
-                if idx >= self.total_weeks:
-                    break
-
                 x0 = self.grid_x + col * (self.cell_size + self.gap)
                 y0 = self.grid_y + row * (self.cell_size + self.gap)
 
