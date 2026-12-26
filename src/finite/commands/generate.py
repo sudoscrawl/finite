@@ -23,10 +23,10 @@ def generate():
 
     calculator = Calculator(dob, life_expectancy)
 
-    total_days = calculator.total_days
-    days_lived = calculator.calculate_days_lived()
+    total_weeks = calculator.total_weeks
+    weeks_lived = calculator.calculate_weeks_lived()
 
-    generator = Generator(total_days, days_lived)
+    generator = Generator(total_weeks, weeks_lived)
 
     try:
         generator.create_image()

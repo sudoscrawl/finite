@@ -5,19 +5,19 @@ from PIL import Image, ImageDraw
 from pathlib import Path
 
 class Generator:
-    def __init__(self, total_days: int, days_lived: int):
-        self.total_days = total_days
-        self.days_lived = days_lived
-        self.days_remaining = total_days - days_lived
+    def __init__(self, total_weeks: int, weeks_lived: int):
+        self.total_weeks = total_weeks
+        self.weeks_lived = weeks_lived
+        self.weeks_remaining = total_weeks - weeks_lived
 
         self.width = 2560
         self.height = 1440
 
         self.bg_color = (10, 1, 1)
-        self.fg_color = (52, 213, 154)
+        self.fg_color = (255, 255, 255)
         self.rem_color = (39, 41, 43)
 
-        self.margin = (160, 140)
+        self.margin = (480, 340)
 
         self.gap = 2
         self.radius = 1
@@ -28,13 +28,13 @@ class Generator:
 
         aspect_ratio = avail_w / avail_h
 
-        self.cols = math.ceil(math.sqrt(self.total_days * aspect_ratio))
-        self.rows = math.ceil(self.total_days / self.cols)
+        self.cols = math.ceil(math.sqrt(self.total_weeks * aspect_ratio))
+        self.rows = math.ceil(self.total_weeks / self.cols)
 
         cell_w = (avail_w - (self.cols - 1) * self.gap) / self.cols
         cell_h = (avail_h - (self.rows - 1) * self.gap) / self.rows
 
-        self.cell_size = max(1, math.floor(min(cell_w, cell_h)))
+        self.cell_size = math.floor(min(cell_w, cell_h))
 
         self.grid_w = self.cols * self.cell_size + (self.cols - 1) * self.gap
         self.grid_h = self.rows * self.cell_size + (self.rows - 1) * self.gap
@@ -52,9 +52,9 @@ class Generator:
 
         idx = 0
 
-        for row in range(self.rows):
-            for col in range(self.cols):
-                if idx >= self.total_days:
+        for col in range(self.cols):
+            for row in range(self.rows):
+                if idx >= self.total_weeks:
                     break
 
                 x0 = self.grid_x + col * (self.cell_size + self.gap)
@@ -63,7 +63,7 @@ class Generator:
                 x1 = x0 + self.cell_size
                 y1 = y0 + self.cell_size
 
-                color = self.fg_color if idx < self.days_lived else self.rem_color
+                color = self.fg_color if idx < self.weeks_lived else self.rem_color
 
                 draw.rounded_rectangle([x0, y0, x1, y1], radius=self.radius, fill=color)
 
