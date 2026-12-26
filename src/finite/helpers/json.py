@@ -1,6 +1,7 @@
-import platformdirs
 import json
 from pathlib import Path
+
+import platformdirs
 
 
 class JSONConfig:

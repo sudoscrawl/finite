@@ -1,8 +1,7 @@
-import typer
-from platformdirs import user_config_path
-from finite.helpers.json import json_config
 import pendulum
+import typer
 
+from finite.helpers.json import json_config
 
 app = typer.Typer()
 

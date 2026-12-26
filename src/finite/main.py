@@ -1,7 +1,9 @@
 from typing import Annotated
+
 import typer
 from rich.console import Console
-from finite.commands import init, generate
+
+from finite.commands import generate, init
 
 app = typer.Typer()
 

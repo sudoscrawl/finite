@@ -1,10 +1,11 @@
 import math
+
+
 class Generator:
     def __init__(self, total_days: int, days_lived: int):
         self.total_days = total_days
         self.days_lived = days_lived
         self.days_remaining = total_days - days_lived
-
 
         self.width = 2560
         self.height = 1440
@@ -17,7 +18,6 @@ class Generator:
 
         self.gap = 2
         self.radius = 1
-
 
     def compute_grid(self) -> None:
         avail_w = self.width - 2 * self.margin[0]
