@@ -9,5 +9,4 @@ class Calculator:
 
     def calculate_weeks_lived(self) -> int:
         today = pendulum.now()
-        weeks_lived = (today - self.dob).weeks
-        return weeks_lived
+        return (today.date() - self.dob.date()).days // 7
