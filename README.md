@@ -32,5 +32,4 @@ To change your answers, run `finite init` again.
 
 ## Good to know
 
-- The image is always 2560×1440.
-- A year counts as 52 weeks, and extra grey squares fill out the rectangle, so the total is approximate.
+The image is always 2560×1440. A few extra grey squares may be added to fill out the rectangle.
