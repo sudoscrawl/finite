@@ -26,7 +26,7 @@ Then create the wallpaper:
 finite generate
 ```
 
-On Linux, the image is saved to `~/.local/share/finite/days-lived.png`. finite does not set it as your wallpaper, so point your wallpaper tool at that file and run `finite generate` again each week to keep it current.
+This prints where the image was saved. finite does not set it as your wallpaper, so point your wallpaper tool at that file and run `finite generate` again each week to keep it current.
 
 To change your answers, run `finite init` again.
 

@@ -29,8 +29,11 @@ def generate():
     generator = Generator(total_weeks, weeks_lived)
 
     try:
-        generator.create_image()
-        console.print("[bold green]Success:[/bold green] Wallpaper generated successfully.")
+        output_path = generator.create_image()
+        console.print(
+            f"[bold green]Success:[/bold green] Wallpaper saved to {output_path}",
+            soft_wrap=True,
+        )
     except Exception as e:
         console.print(f"[bold red]Error:[/bold red] Failed to generate wallpaper. {str(e)}")
         raise typer.Exit(code=1)

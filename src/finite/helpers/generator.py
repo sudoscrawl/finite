@@ -42,7 +42,7 @@ class Generator:
         self.grid_x = (self.width - self.grid_w) / 2
         self.grid_y = (self.height - self.grid_h) / 2
 
-    def create_image(self) -> None:
+    def create_image(self) -> Path:
         self.compute_grid()
 
         output_path = platformdirs.user_data_dir("finite") + "/days-lived.png"
@@ -69,3 +69,4 @@ class Generator:
         output_path = Path(output_path)
         output_path.parent.mkdir(parents=True, exist_ok=True)
         img.save(output_path, "PNG")
+        return output_path
