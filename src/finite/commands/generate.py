@@ -13,7 +13,7 @@ console = rich.console.Console()
 def generate():
     dob = json_config.get("dob")
     dob = pendulum.from_format(dob, "YYYY-MM-DD") if dob else None
-    life_expectancy = int(json_config.get("life_expectancy"))
+    life_expectancy = int(json_config.get("life_expectancy") or 0)
 
     if not dob or not life_expectancy:
         console.print(
